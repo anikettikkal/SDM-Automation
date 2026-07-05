@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SDM Practical</title>
+</head>
+
+<body>
+    <h1>Aniket Ramesh Tikkal</h1>
+    <h2>Roll No: 260247320030</h2>
+    <p>
+        package automation;
+
+        import org.openqa.selenium.By;
+        import org.openqa.selenium.Dimension;
+        import org.openqa.selenium.WebDriver;
+        import org.openqa.selenium.WebElement;
+        import org.openqa.selenium.WindowType;
+        import org.openqa.selenium.chrome.ChromeDriver;
+        import org.openqa.selenium.firefox.FirefoxDriver;
+        import org.openqa.selenium.support.ui.Select;
+        import org.testng.annotations.BeforeTest;
+        import org.testng.annotations.Test;
+
+        public class NewTest {
+        WebDriver wd;
+
+        @BeforeTest
+        public void webDriverOpen() {
+        wd = new FirefoxDriver();
+        wd.get("https://qavbox.github.io/demo/signup/");
+        }
+
+        @Test
+        public void f() throws InterruptedException {
+        // WebDriver wd = new FirefoxDriver();
+        // wd.get("https://qavbox.github.io/demo/signup/");
+        System.out.println(wd.getCurrentUrl());
+        System.out.println(wd.getTitle());
+        wd.manage().window().maximize();
+
+
+        Dimension d = wd.manage().window().getSize();
+        System.out.println(d.getHeight());
+        System.out.println(d.getWidth());
+
+
+        WebElement username = wd.findElement(By.id("username"));
+        username.sendKeys("Aniket Ramesh Tikkal");
+        System.out.println(username.getAttribute("value"));
+        System.out.println(username.getTagName());
+
+        WebElement email = wd.findElement(By.id("email"));
+        email.sendKeys("tikkalaniket2019@gmail.com");
+        System.out.println(email.getAttribute("value"));
+        System.out.println(email.getTagName());
+
+
+        WebElement telephone = wd.findElement(By.id("tel"));
+        telephone.sendKeys("9970602232");
+        System.out.println(telephone.getAttribute("value"));
+        System.out.println(telephone.getTagName());
+
+
+
+        WebElement gender = wd.findElement(By.name("sgender"));
+        Select gen = new Select(gender);
+        gen.selectByVisibleText("Male");
+
+
+        WebElement years = wd.findElement(By.xpath("//input[@value='two']"));
+        years.click();
+
+        WebElement skills = wd.findElement(By.xpath("//input[@value='testng']"));
+        skills.click();
+
+        WebElement submit = wd.findElement(By.className("btn"));
+        submit.click();
+
+        Thread.sleep(2000);
+
+        String mainTab = wd.getWindowHandle();
+
+        wd.switchTo().newWindow(WindowType.TAB);
+        String githubTab = wd.getWindowHandle();
+        wd.get("https://github.com/anikettikkal");
+
+        wd.switchTo().window(mainTab);
+        Thread.sleep(3000);
+
+
+        wd.switchTo().window(githubTab);
+        Thread.sleep(3000);
+
+        wd.close();
+        }
+        }
+
+    </p>
+</body>
+
+</html>
